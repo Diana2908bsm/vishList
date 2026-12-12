@@ -103,7 +103,7 @@ body{
     padding:0 15px;
 }
 .header{
-    background: url(../src/assets/header.png)no-repeat center;
+    background: url(../assets/header.png)no-repeat center;
     background-size: cover;
     height:66vh;
     color: #fff;
@@ -130,7 +130,7 @@ body{
 .main::before{
 	content: '';
 	position: absolute;
-	background: url(../src/assets/image/ve.png) no-repeat;
+	background: url(../assets/ve.png) no-repeat;
     width: 70px;
     height: 75px;
 	top: 20px;
@@ -187,10 +187,7 @@ body{
 	justify-content: center;
 	flex-wrap: wrap;
 }
-.gifts__price{
-	font-size: 18px;
-	font-weight: bold;
-}
+/* .gifts__price removed — no price in new API model */
 .gifts__buttons{
 	display: flex;
 	gap: 30px;

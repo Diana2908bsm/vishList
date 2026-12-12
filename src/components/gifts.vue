@@ -1,26 +1,40 @@
 <script setup lang="ts">
-import type { IGifts } from '../types/index'
+import { computed } from 'vue'
+import type { IGift } from '../types/index'
+
 const props = defineProps<{
-    gift: IGifts
+    gift: IGift
 }>()
-const emit = defineEmits(['toggleButton'])
-const reservedButton = ()=>{
-   emit('toggleButton', props.gift)
+
+const emit = defineEmits<{
+    toggleReserve: [gift: IGift]
+}>()
+
+function handleToggle() {
+    emit('toggleReserve', props.gift)
 }
+
+// Формируем URL картинки: если image_url локальный — добавляем BASE_URL
+const imageUrl = computed(() => {
+    if (!props.gift.image_url) return null
+    return props.gift.image_url.startsWith('http')
+        ? props.gift.image_url
+        : `https://mdanya.ru${props.gift.image_url}`
+})
 </script>
+
 <template>
     <div class="gifts">
         <div class="gifts__box">
-            <div class="gifts__img">
-                <img :src="`../assets/${gift.imageUrl}`" :alt="gift.name" />
+            <div class="gifts__img" v-if="imageUrl">
+                <img :src="imageUrl" :alt="gift.name" />
             </div>
             <div class="gifts__info">
                 <div class="gifts__title">{{ gift.name }}</div>
-                <div class="gifts__price">{{ gift.price }} ₽</div>
             </div>
         </div>
         <div class="gifts__buttons">
-            <a class="gifts__link" :href="gift.link" target="_blank">
+            <a class="gifts__link" :href="gift.url" target="_blank">
                 Где купить
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none">
                     <path
@@ -29,8 +43,9 @@ const reservedButton = ()=>{
                 </svg>
             </a>
 
-            <button @click="reservedButton" :class="['gifts__button', { 'reserved-button': gift.isReserved }]">{{ gift.isReserved ? 'Забронировано' :'Забронировать' }}</button>
+            <button @click="handleToggle" :class="['gifts__button', { 'reserved-button': gift.is_reserved }]">
+                {{ gift.is_reserved ? 'Забронировано' : 'Забронировать' }}
+            </button>
         </div>
     </div>
-
 </template>
