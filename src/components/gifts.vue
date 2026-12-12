@@ -7,11 +7,11 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-    toggleReserve: [gift: IGift]
+    confirmReserve: [gift: IGift]
 }>()
 
 function handleToggle() {
-    emit('toggleReserve', props.gift)
+    emit('confirmReserve', props.gift)
 }
 
 // Формируем URL картинки: если image_url локальный — добавляем BASE_URL
@@ -31,6 +31,7 @@ const imageUrl = computed(() => {
             </div>
             <div class="gifts__info">
                 <div class="gifts__title">{{ gift.name }}</div>
+                <div class="gifts__price" v-if="gift.price">{{ gift.price }} ₽</div>
             </div>
         </div>
         <div class="gifts__buttons">

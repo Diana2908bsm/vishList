@@ -5,6 +5,7 @@ export interface IGift {
     name: string;
     url: string;
     type: GiftType;
+    price: number | null;
     is_reserved: boolean;
     reserved_at: string | null;
     image_url: string | null;
