@@ -14,12 +14,12 @@ function handleToggle() {
     emit('confirmReserve', props.gift)
 }
 
-// Формируем URL картинки: если image_url локальный — добавляем BASE_URL
+// Формируем URL картинки: если локальный — добавляем /api/images/
 const imageUrl = computed(() => {
     if (!props.gift.image_url) return null
     return props.gift.image_url.startsWith('http')
         ? props.gift.image_url
-        : `https://mdanya.ru${props.gift.image_url}`
+        : `/api/images${props.gift.image_url}`
 })
 </script>
 
