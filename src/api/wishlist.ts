@@ -1,5 +1,7 @@
+const BASE_URL = 'https://mdanya.ru';
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-    const response = await fetch(path, {
+    const response = await fetch(`${BASE_URL}${path}`, {
         ...options,
         headers: {
             'Content-Type': 'application/json',
